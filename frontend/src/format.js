@@ -1,0 +1,1 @@
+export const mad = (n) => `${Number(n).toLocaleString('en-US')} MAD`
