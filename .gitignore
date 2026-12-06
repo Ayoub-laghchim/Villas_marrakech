@@ -25,3 +25,10 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Local developer tooling
+/backend/.agents/
+/backend/.claude/
+/backend/.codex/
+/backend/.mcp.json
+/backend/boost.json

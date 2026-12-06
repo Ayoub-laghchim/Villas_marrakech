@@ -1,0 +1,64 @@
+.admin-villas { --vm-ink: #29231d; --vm-muted: #776e63; --vm-line: #e7ded2; --vm-paper: #fffdf9; color: var(--vm-ink); }
+.admin-page-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin: 0 0 25px; }
+.admin-page-heading h1 { margin: 6px 0; font: 400 clamp(2rem, 4vw, 2.8rem)/1.05 Georgia, "Times New Roman", serif; letter-spacing: -.04em; }
+.admin-page-heading p { margin: 0; color: var(--vm-muted); font-size: .9rem; }
+.admin-page-heading .eyebrow, .villa-form-heading .eyebrow, .villa-gallery-heading .eyebrow { color: #9a563a; }
+.admin-button { min-height: 41px; padding: 10px 16px; border: 1px solid transparent; border-radius: 7px; cursor: pointer; font: inherit; font-size: .82rem; font-weight: 650; transition: background .18s, border-color .18s, transform .18s; }
+.admin-button:hover:not(:disabled) { transform: translateY(-1px); }
+.admin-button:disabled { opacity: .55; cursor: wait; }
+.admin-button-dark { background: #31271f; color: white; }
+.admin-button-dark:hover:not(:disabled) { background: #68412e; }
+.admin-button-outline { border-color: #c9b7a4; color: #6f442f; background: transparent; }
+.admin-button-outline:hover:not(:disabled) { background: #f4ede5; }
+.admin-alert { margin: 0 0 16px; padding: 11px 14px; border-radius: 7px; font-size: .86rem; }
+.admin-alert-error { color: #8d2f28; background: #fce9e5; }
+.admin-alert-success { color: #286449; background: #e8f3eb; }
+.admin-muted { color: var(--vm-muted); font-size: .84rem; }
+.villa-manager-layout { display: grid; grid-template-columns: minmax(235px, .62fr) minmax(0, 1.6fr); gap: 18px; align-items: start; }
+.villa-list-panel, .villa-editor-panel { border: 1px solid var(--vm-line); border-radius: 10px; background: var(--vm-paper); overflow: hidden; }
+.villa-panel-title { padding: 15px 17px; display: flex; justify-content: space-between; color: var(--vm-muted); border-bottom: 1px solid var(--vm-line); font-size: .72rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
+.villa-list-item { width: 100%; padding: 11px; display: grid; grid-template-columns: 52px minmax(0,1fr) auto; align-items: center; gap: 10px; text-align: left; color: var(--vm-ink); background: transparent; border: 0; border-bottom: 1px solid #f0ebe4; border-radius: 0; cursor: pointer; }
+.villa-list-item:hover { background: #fbf7f1; }
+.villa-list-item.selected { background: #f3ece3; box-shadow: inset 3px 0 #9a563a; }
+.villa-list-thumb { width: 52px; height: 48px; display: block; overflow: hidden; background: #eee7dc; border-radius: 6px; }
+.villa-list-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.villa-list-name { min-width: 0; display: grid; gap: 4px; }
+.villa-list-name strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .82rem; }
+.villa-list-name small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--vm-muted); font-size: .71rem; }
+.villa-status { padding: 4px 7px; border-radius: 999px; color: #75695e; background: #eee9e2; font-size: .63rem; }
+.villa-status.is-active { color: #32634a; background: #e7f0e8; }
+.villa-empty-note { padding: 14px; line-height: 1.6; }
+.villa-form { padding: 20px 22px 17px; }
+.villa-form-heading, .villa-gallery-heading { display: flex; align-items: center; justify-content: space-between; gap: 15px; }
+.villa-form-heading { margin-bottom: 19px; }
+.villa-form-heading h2, .villa-gallery-heading h2 { margin: 4px 0 0; font: 400 1.55rem Georgia, "Times New Roman", serif; }
+.admin-toggle { display: flex; align-items: center; gap: 7px; color: var(--vm-muted); font-size: .76rem; cursor: pointer; }
+.admin-toggle input { accent-color: #81513a; }
+.admin-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px 14px; }
+.admin-field { min-width: 0; display: grid; align-content: start; gap: 6px; color: #554d43; font-size: .75rem; font-weight: 650; }
+.admin-field-wide { grid-column: 1 / -1; }
+.admin-field small { margin-left: 5px; color: #928779; font-size: .68rem; font-weight: 400; }
+.admin-field input, .admin-field textarea { width: 100%; min-width: 0; padding: 10px 11px; color: var(--vm-ink); background: white; border: 1px solid #ddd4c9; border-radius: 6px; outline: none; font: 400 .83rem/1.45 system-ui, sans-serif; }
+.admin-field textarea { resize: vertical; }
+.admin-field input:focus, .admin-field textarea:focus { border-color: #a96c49; box-shadow: 0 0 0 3px #a96c491a; }
+.villa-form-footer { margin-top: 17px; padding-top: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid var(--vm-line); }
+.villa-form-footer .admin-muted { max-width: 240px; line-height: 1.45; }
+.villa-gallery-section { padding: 19px 22px 22px; border-top: 1px solid var(--vm-line); background: #fcfaf6; }
+.gallery-count { color: var(--vm-muted); font-size: .76rem; }
+.photo-upload-row { min-height: 60px; margin: 15px 0; padding: 10px; display: flex; align-items: center; flex-wrap: wrap; gap: 10px; border: 1px dashed #d4c6b7; border-radius: 7px; background: white; }
+.photo-picker { position: relative; padding: 9px 12px; overflow: hidden; color: #67422e; border-radius: 5px; background: #f1e9df; font-size: .75rem; font-weight: 650; cursor: pointer; }
+.photo-picker input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.upload-file-count { flex: 1; color: var(--vm-muted); font-size: .71rem; }
+.villa-photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 11px; }
+.villa-photo-card { min-width: 0; overflow: hidden; border: 1px solid var(--vm-line); border-radius: 7px; background: white; }
+.villa-photo-card > img { width: 100%; height: 126px; display: block; object-fit: cover; background: #eee7dc; }
+.villa-photo-actions { min-height: 41px; padding: 7px; display: flex; align-items: center; justify-content: space-between; gap: 5px; }
+.cover-label { color: #81513a; font-size: .68rem; font-weight: 700; }
+.photo-action { padding: 4px 5px; color: #775441; background: transparent; border: 0; border-radius: 4px; cursor: pointer; font-size: .68rem; }
+.photo-action:hover:not(:disabled) { background: #f3ede6; }
+.photo-remove { color: #a03d33; }
+.photo-action:disabled { opacity: .55; cursor: wait; }
+.gallery-empty { grid-column: 1 / -1; padding: 28px 15px; color: var(--vm-muted); border: 1px dashed #d4c6b7; border-radius: 7px; text-align: center; font-size: .83rem; }
+
+@media (max-width: 850px) { .villa-manager-layout { grid-template-columns: 1fr; } .villa-list-panel { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); } .villa-panel-title { grid-column: 1 / -1; } }
+@media (max-width: 560px) { .admin-page-heading { align-items: start; flex-direction: column; } .villa-form, .villa-gallery-section { padding-inline: 15px; } .villa-form-heading { align-items: start; flex-direction: column; } .admin-form-grid { grid-template-columns: 1fr; } .admin-field-wide { grid-column: 1; } .villa-form-footer { align-items: stretch; flex-direction: column; } .villa-form-footer .admin-muted { max-width: none; } .villa-form-footer .admin-button { width: 100%; } }

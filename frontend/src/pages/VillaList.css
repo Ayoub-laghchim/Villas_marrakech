@@ -1,0 +1,49 @@
+.villa-listing-page { max-width: 1100px; margin: 0 auto; padding: 22px 0 56px; color: #29231d; }
+.villa-listing-heading { margin: 0 0 30px; }
+.villa-listing-heading > .eyebrow { color: #9a563a; }
+.villa-listing-title-row { display: flex; align-items: end; justify-content: space-between; gap: 26px; margin-top: 9px; }
+.villa-listing-title-row h1 { margin: 0; font: 400 clamp(2.7rem, 5.7vw, 4.6rem)/.98 Georgia, "Times New Roman", serif; letter-spacing: -.05em; }
+.villa-listing-title-row h1 em { color: #9a563a; font-weight: 400; }
+.villa-listing-title-row p { max-width: 490px; margin: 15px 0 0; color: #776e63; font-size: .94rem; line-height: 1.75; }
+.villa-listing-count { padding-bottom: 7px; color: #9a563a; font: 400 2.25rem Georgia, "Times New Roman", serif; white-space: nowrap; }
+.villa-listing-count small { color: #887e72; font: 500 .7rem system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+.villa-card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 20px; }
+.villa-showcase-card { min-width: 0; overflow: hidden; background: #fffdf9; border: 1px solid #e7ded2; border-radius: 9px; box-shadow: 0 5px 18px rgba(59,43,29,.045); transition: box-shadow .25s, transform .25s, border-color .25s; }
+.villa-showcase-card:hover { transform: translateY(-4px); border-color: #d8c7b5; box-shadow: 0 18px 34px rgba(59,43,29,.12); }
+.villa-showcase-media { position: relative; overflow: hidden; aspect-ratio: 1.38; background: #e9e1d6; }
+.villa-showcase-image-link { position: absolute; inset: 0; display: block; overflow: hidden; }
+.villa-showcase-image { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform .7s cubic-bezier(.2,.7,.2,1), filter .35s; }
+.villa-showcase-card:hover .villa-showcase-image { transform: scale(1.055); filter: saturate(1.04); }
+.villa-showcase-placeholder { width: 100%; height: 100%; display: grid; place-items: center; color: #817465; background: linear-gradient(135deg, #e8dfd2, #d8c9b8); font: italic 1.25rem Georgia, "Times New Roman", serif; }
+.villa-showcase-placeholder span { padding: 10px 17px; border: 1px solid rgba(129,116,101,.4); }
+.villa-area-badge { position: absolute; top: 13px; left: 13px; max-width: calc(100% - 75px); overflow: hidden; padding: 7px 11px; color: #493d32; background: rgba(255,253,249,.93); border: 1px solid rgba(255,255,255,.55); border-radius: 999px; text-overflow: ellipsis; white-space: nowrap; font-size: .67rem; font-weight: 650; letter-spacing: .04em; }
+.villa-photo-control { position: absolute; top: 50%; width: 43px; height: 43px; padding: 0; display: grid; place-items: center; color: #30271f; background: rgba(255,253,249,.95); border: 1px solid rgba(255,255,255,.8); border-radius: 50%; box-shadow: 0 5px 15px rgba(30,23,17,.15); opacity: 0; cursor: pointer; transition: opacity .2s, transform .2s, background .2s; }
+.villa-photo-control span { margin-top: -3px; font: 400 2rem/1 Georgia, "Times New Roman", serif; }
+.villa-prev-photo { left: 13px; transform: translate(-6px,-50%); }
+.villa-next-photo { right: 13px; transform: translate(6px,-50%); }
+.villa-showcase-card:hover .villa-photo-control, .villa-showcase-card:focus-within .villa-photo-control { transform: translate(0,-50%); opacity: 1; }
+.villa-photo-control:hover { background: white; }
+.villa-photo-counter { position: absolute; bottom: 12px; left: 13px; padding: 6px 9px; color: white; background: rgba(30,27,23,.58); border-radius: 999px; backdrop-filter: blur(8px); font-size: .67rem; font-weight: 650; letter-spacing: .06em; }
+.villa-photo-counter i { margin: 0 4px; opacity: .65; font-style: normal; }
+.villa-card-open { position: absolute; right: 13px; bottom: 12px; color: white; text-shadow: 0 1px 8px rgba(0,0,0,.45); font-size: .68rem; font-weight: 600; letter-spacing: .03em; opacity: 0; transform: translateY(4px); transition: opacity .2s, transform .2s; pointer-events: none; }
+.villa-showcase-card:hover .villa-card-open, .villa-showcase-card:focus-within .villa-card-open { opacity: 1; transform: translateY(0); }
+.villa-card-open span { margin-left: 5px; }
+.villa-showcase-info { display: block; padding: 17px 18px 19px; color: inherit; text-decoration: none; }
+.villa-showcase-title-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.villa-showcase-title-row h2 { min-width: 0; overflow: hidden; margin: 0; font: 400 1.45rem Georgia, "Times New Roman", serif; letter-spacing: -.025em; text-overflow: ellipsis; white-space: nowrap; }
+.villa-card-arrow { color: #9a563a; font-size: 1rem; opacity: 0; transform: translate(-3px,3px); transition: opacity .2s, transform .2s; }
+.villa-showcase-card:hover .villa-card-arrow, .villa-showcase-info:focus-visible .villa-card-arrow { opacity: 1; transform: translate(0,0); }
+.villa-showcase-meta { display: flex; align-items: center; gap: 9px; margin-top: 9px; color: #81776c; font-size: .74rem; }
+.meta-dot { width: 3px; height: 3px; background: #b48a6b; border-radius: 50%; }
+.villa-showcase-price { display: flex; align-items: baseline; gap: 5px; margin-top: 16px; padding-top: 12px; border-top: 1px solid #eee8e0; }
+.villa-showcase-price strong { color: #73462f; font: 600 1rem system-ui, sans-serif; }
+.villa-showcase-price span { color: #82796d; font-size: .73rem; }
+.villa-list-state { padding: 30px 0; color: #776e63; }
+.villa-list-error { color: #9b342d; }
+.villa-list-empty { padding: 48px 30px; text-align: center; background: #f0ebe3; }
+.villa-list-empty h2 { margin: 12px 0; font: 400 2rem Georgia, "Times New Roman", serif; }
+.villa-list-empty p { margin: 0; color: #776e63; }
+
+@media (hover: none) { .villa-photo-control { opacity: 1; transform: translate(0,-50%); } .villa-card-open { display: none; } }
+@media (max-width: 900px) { .villa-card-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; } }
+@media (max-width: 600px) { .villa-listing-page { padding-top: 8px; } .villa-listing-title-row { align-items: start; } .villa-listing-title-row h1 { font-size: clamp(2.7rem, 12vw, 3.65rem); } .villa-listing-title-row p { font-size: .87rem; } .villa-listing-count { font-size: 1.65rem; } .villa-card-grid { grid-template-columns: 1fr; gap: 16px; } .villa-showcase-media { aspect-ratio: 1.28; } .villa-showcase-card:hover { transform: none; } }

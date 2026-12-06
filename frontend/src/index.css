@@ -19,6 +19,9 @@ a { color: inherit; text-decoration: none; }
 
 .photo-placeholder { height: 180px; background: #e8e4da; display: grid; place-items: center; color: #8a8576; }
 .photo-placeholder.big { height: 320px; border-radius: 12px; margin-bottom: 1rem; }
+.villa-card-photo { width: 100%; height: 200px; display: block; object-fit: cover; }
+.villa-detail-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .75rem; margin-bottom: 1.5rem; }
+.villa-detail-gallery img { width: 100%; height: 250px; object-fit: cover; border-radius: 12px; }
 
 .price { font-weight: 600; }
 .muted { color: #6b7280; }
@@ -31,3 +34,27 @@ a { color: inherit; text-decoration: none; }
 .field-error { color: #b42318; font-size: .85rem; margin: 0; }
 button { padding: .6rem 1rem; border: 0; border-radius: 8px; background: #1f2933; color: #fff; font: inherit; cursor: pointer; }
 button:disabled { opacity: .6; cursor: wait; }
+
+.admin-nav { display: flex; gap: 1rem; align-items: center; padding: .75rem 1rem; background: #1f2933; color: #fff; border-radius: 10px; margin-bottom: 1rem; }
+.admin-nav a { color: #fff; }
+.admin-nav button { margin-left: auto; background: #fff; color: #1f2933; }
+.filters { display: flex; gap: .5rem; margin: 1rem 0; flex-wrap: wrap; }
+.btn-light { background: #eee9dc; color: #1f2933; }
+.btn-danger { background: #b42318; }
+.btn-sm { padding: .3rem .6rem; font-size: .85rem; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { text-align: left; padding: .6rem .75rem; border-bottom: 1px solid #e5e5e0; vertical-align: top; font-size: .9rem; }
+.badge { display: inline-block; padding: .15rem .6rem; border-radius: 999px; font-size: .8rem; }
+.badge.pending { background: #fef3c7; color: #92400e; }
+.badge.confirmed { background: #d1fae5; color: #065f46; }
+.badge.cancelled { background: #fee2e2; color: #991b1b; }
+.stats { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); margin: 1rem 0 2rem; }
+.stat { background: #fff; border: 1px solid #e5e5e0; border-radius: 12px; padding: 1rem; }
+.stat-value { font-size: 1.5rem; font-weight: 700; }
+.notice { background: #fef3c7; color: #92400e; padding: .75rem 1rem; border-radius: 8px; }
+
+@media print {
+  .site-header, .admin-nav, .no-print { display: none !important; }
+  body { background: #fff; }
+}

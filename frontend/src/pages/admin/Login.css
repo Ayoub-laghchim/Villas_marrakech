@@ -1,0 +1,137 @@
+.login-page {
+  --l-bg: #fffaf5;
+  --l-card: #ffffff;
+  --l-text: #2b2118;
+  --l-muted: #7a6a5d;
+  --l-border: #e6d9cc;
+  --l-accent: #b5532a;
+  --l-accent-dark: #8f3f1e;
+  --l-error-bg: #fee2e2;
+  --l-error: #991b1b;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  background: var(--l-bg);
+  color: var(--l-text);
+}
+@media (prefers-color-scheme: dark) {
+  .login-page {
+    --l-bg: #1c1612;
+    --l-card: #28201a;
+    --l-text: #f3e9df;
+    --l-muted: #b8a798;
+    --l-border: #3d3228;
+    --l-error-bg: #3b1515;
+    --l-error: #fca5a5;
+  }
+}
+
+/* left decorative panel */
+.login-side {
+  position: relative;
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 40px 48px;
+  color: #fff;
+  background:
+    radial-gradient(circle at 20% 15%, rgba(255,255,255,.18) 0, transparent 40%),
+    radial-gradient(circle at 85% 85%, rgba(0,0,0,.25) 0, transparent 45%),
+    linear-gradient(145deg, #d9733f 0%, #b5532a 50%, #7a2f14 100%);
+  overflow: hidden;
+}
+.login-side::before,
+.login-side::after {
+  content: "";
+  position: absolute; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.25);
+  pointer-events: none;
+}
+.login-side::before { width: 420px; height: 420px; right: -140px; top: -120px; }
+.login-side::after { width: 300px; height: 300px; left: -100px; bottom: 60px; }
+.login-brand { position: relative; z-index: 1; font-weight: 700; font-size: 1.4rem; color: #fff; }
+.login-brand img { height: 44px; }
+.login-welcome { position: relative; z-index: 1; max-width: 420px; }
+.login-welcome h2 { font-size: 2.6rem; margin: 0 0 14px; line-height: 1.1; }
+.login-welcome p { margin: 0; font-size: 1.1rem; line-height: 1.6; opacity: .92; }
+.login-copy { position: relative; z-index: 1; margin: 0; font-size: .85rem; opacity: .8; }
+
+/* right side */
+.login-main {
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  padding: 72px 20px 40px;
+}
+.login-back {
+  position: absolute; top: 24px; left: 24px;
+  font-size: .95rem; color: var(--l-muted);
+}
+.login-back:hover { color: var(--l-accent); }
+
+.login-card {
+  width: 100%; max-width: 420px;
+  background: var(--l-card);
+  border: 1px solid var(--l-border);
+  border-radius: 20px;
+  padding: 36px 32px;
+  box-shadow: 0 20px 50px rgba(120, 60, 20, .12);
+}
+.login-icon {
+  width: 56px; height: 56px; border-radius: 16px;
+  display: grid; place-items: center;
+  background: var(--l-accent); color: #fff;
+  margin-bottom: 18px;
+}
+.login-card h1 { margin: 0 0 6px; font-size: 1.7rem; }
+.login-sub { margin: 0 0 26px; color: var(--l-muted); }
+
+.login-form { display: grid; gap: 18px; }
+.login-field { display: grid; gap: 6px; font-size: .9rem; font-weight: 600; }
+.login-input {
+  display: flex; align-items: center; gap: 10px;
+  padding: 0 12px;
+  border: 1.5px solid var(--l-border);
+  border-radius: 12px;
+  background: var(--l-bg);
+  color: var(--l-muted);
+  transition: border-color .2s, box-shadow .2s;
+}
+.login-input:focus-within {
+  border-color: var(--l-accent);
+  box-shadow: 0 0 0 4px rgba(181, 83, 42, .15);
+  color: var(--l-accent);
+}
+.login-input input {
+  flex: 1; min-width: 0;
+  padding: 14px 0;
+  border: 0; outline: 0; background: transparent;
+  color: var(--l-text); font: inherit; font-weight: 400;
+}
+.login-input input::placeholder { color: var(--l-muted); opacity: .7; }
+
+.login-eye {
+  padding: 4px 8px; border-radius: 8px;
+  background: transparent; color: var(--l-accent);
+  font-size: .85rem; font-weight: 600;
+}
+.login-eye:hover { background: rgba(181, 83, 42, .1); }
+
+.login-error {
+  margin: 0; padding: 10px 14px; border-radius: 10px;
+  background: var(--l-error-bg); color: var(--l-error);
+  font-size: .9rem;
+}
+
+.login-submit {
+  padding: 14px; border-radius: 12px;
+  background: var(--l-accent); color: #fff;
+  font-size: 1rem; font-weight: 700;
+  transition: background .2s, transform .1s;
+}
+.login-submit:hover:not(:disabled) { background: var(--l-accent-dark); }
+.login-submit:active:not(:disabled) { transform: scale(.98); }
+
+/* phone and small tablet: only the card */
+@media (max-width: 860px) {
+  .login-page { grid-template-columns: 1fr; }
+  .login-side { display: none; }
+  .login-card { padding: 28px 22px; }
+}

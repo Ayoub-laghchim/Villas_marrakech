@@ -6,25 +6,39 @@ import BookingForm from '../components/BookingForm'
 
 export default function VillaDetail() {
   const { slug } = useParams()
-  const [villa, setVilla] = useState(null)
-  const [error, setError] = useState(null)
+  const [result, setResult] = useState({ slug: null, villa: null, error: null })
 
   useEffect(() => {
-    setVilla(null)
-    setError(null)
+    let ignore = false
     apiGet(`/villas/${slug}`)
-      .then(setVilla)
-      .catch((err) => setError(err.message))
+      .then((villa) => {
+        if (!ignore) setResult({ slug, villa, error: null })
+      })
+      .catch((err) => {
+        if (!ignore) setResult({ slug, villa: null, error: err.message })
+      })
+    return () => {
+      ignore = true
+    }
   }, [slug])
 
+  const { villa, error } = result
+
+  // The stored result belongs to another villa (or nothing has loaded yet)
+  if (result.slug !== slug) return <p>Loading...</p>
   if (error) return <p style={{ color: 'red' }}>Error: {error}</p>
-  if (!villa) return <p>Loading...</p>
 
   return (
     <>
-      <p><Link to="/">← All villas</Link></p>
+      <p><Link to="/villas">← All villas</Link></p>
       <h1>{villa.name}</h1>
-      <div className="photo-placeholder big">Photos coming soon</div>
+      {villa.images?.length ? (
+        <div className="villa-detail-gallery">
+          {villa.images.map((image) => <img key={image.id} src={image.url} alt={villa.name} />)}
+        </div>
+      ) : (
+        <div className="photo-placeholder big">Photos coming soon</div>
+      )}
 
       <p>{villa.description}</p>
 
@@ -41,7 +55,7 @@ export default function VillaDetail() {
       )}
       {villa.map_code && <p className="muted">Location code: {villa.map_code}</p>}
 
-        <BookingForm villa={villa} />
+      <BookingForm villa={villa} />
     </>
   )
 }
