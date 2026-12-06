@@ -1,0 +1,43 @@
+.admin-users { --user-ink: #29231d; --user-muted: #776e63; --user-line: #e7ded2; --user-accent: #895137; color: var(--user-ink); }
+.users-page-heading { margin: 0 0 23px; }
+.users-page-heading .eyebrow { color: #9a563a; }
+.users-page-heading h1 { margin: 6px 0; font: 400 clamp(2rem, 4vw, 2.8rem)/1.05 Georgia, 'Times New Roman', serif; letter-spacing: -.04em; }
+.users-page-heading p { margin: 0; color: var(--user-muted); font-size: .9rem; }
+.users-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 27px; }
+.users-summary article { min-height: 112px; padding: 15px 17px; display: grid; grid-template-columns: 1fr auto; align-content: start; background: #fffdf9; border: 1px solid var(--user-line); border-radius: 8px; }
+.users-summary article > span { color: #6d6257; font-size: .75rem; }
+.users-summary article > strong { grid-row: span 2; align-self: center; color: var(--user-accent); font: 400 2rem Georgia, 'Times New Roman', serif; }
+.users-summary article > small { margin-top: 8px; color: #958a7d; font-size: .68rem; }
+.users-toolbar { margin: 0 0 13px; display: flex; align-items: end; justify-content: space-between; gap: 20px; }
+.users-toolbar h2 { margin: 0; font: 400 1.45rem Georgia, 'Times New Roman', serif; }
+.users-toolbar p { margin: 5px 0 0; color: var(--user-muted); font-size: .74rem; }
+.users-search { width: min(290px, 100%); height: 39px; padding: 0 11px; display: flex; align-items: center; gap: 8px; background: #fffdf9; border: 1px solid #ded5ca; border-radius: 6px; }
+.users-search > span { color: #947a66; font-size: 1.2rem; }
+.users-search input { width: 100%; border: 0; outline: 0; color: var(--user-ink); background: transparent; font: 400 .78rem system-ui, sans-serif; }
+.users-message { margin: 0 0 12px; padding: 10px 13px; border-radius: 6px; font-size: .8rem; }
+.users-message-error { color: #8d3028; background: #fce9e5; }
+.users-message-success { color: #286449; background: #e8f3eb; }
+.users-table-wrap { overflow-x: auto; background: #fffdf9; border: 1px solid var(--user-line); border-radius: 8px; }
+.users-table { min-width: 700px; }
+.users-table th { padding: 12px 15px; color: #81776c; background: #f7f3ed; border-bottom: 1px solid var(--user-line); font-size: .66rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.users-table td { padding: 13px 15px; border-bottom: 1px solid #f0ebe4; font-size: .78rem; }
+.users-table tbody tr:last-child td { border-bottom: 0; }
+.user-cell { min-width: 220px; display: flex; align-items: center; gap: 10px; }
+.user-avatar { width: 35px; height: 35px; flex: none; display: grid; place-items: center; color: #75452e; background: #eee3d7; border-radius: 50%; font: 400 1rem Georgia, 'Times New Roman', serif; }
+.user-cell > span:last-child { min-width: 0; display: grid; gap: 4px; }
+.user-cell strong { color: #362d25; font-size: .78rem; }
+.user-cell a { color: #81776c; overflow-wrap: anywhere; font-size: .71rem; }
+.user-cell a:hover { color: var(--user-accent); text-decoration: underline; }
+.you-label { margin-left: 7px; padding: 3px 6px; color: #77523a; background: #f0e5d9; border-radius: 999px; font-size: .57rem; font-weight: 600; }
+.user-date { color: #756b60; white-space: nowrap; }
+.user-role { padding: 5px 8px; display: inline-block; color: #59534a; background: #efede8; border-radius: 999px; font-size: .66rem; font-weight: 650; white-space: nowrap; }
+.user-role-admin { color: #71452e; background: #f3e7da; }
+.user-role-button { padding: 7px 9px; color: #73503a; background: transparent; border: 1px solid #d8c7b5; border-radius: 5px; font-size: .68rem; white-space: nowrap; }
+.user-role-button:hover:not(:disabled) { background: #f5eee7; }
+.user-role-button:disabled { opacity: .52; cursor: not-allowed; }
+.user-role-remove { color: #87554a; border-color: #e4d2ca; }
+.users-empty { padding: 37px 20px; color: #81776c; background: #f5f0e9; border: 1px dashed #d8c9b9; border-radius: 7px; text-align: center; font-size: .85rem; }
+.users-security-note { margin: 14px 0 0; color: #85796c; font-size: .7rem; }
+.users-security-note span { margin-right: 5px; color: #9a563a; }
+
+@media (max-width: 650px) { .users-summary { grid-template-columns: 1fr; gap: 8px; } .users-summary article { min-height: 78px; } .users-toolbar { align-items: stretch; flex-direction: column; } .users-search { width: 100%; } }

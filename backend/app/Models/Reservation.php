@@ -11,7 +11,7 @@ class Reservation extends Model
     public const BLOCKING_STATUSES = ['pending', 'confirmed'];
 
     protected $fillable = [
-        'villa_id', 'guest_name', 'email', 'phone',
+        'villa_id', 'user_id', 'guest_name', 'email', 'phone',
         'check_in', 'check_out', 'guests',
         'total_price', 'status', 'notes',
     ];
@@ -26,6 +26,11 @@ class Reservation extends Model
         return $this->belongsTo(Villa::class);
     }
 
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
     public function scopeBlocking(Builder $query): Builder
     {
         return $query->whereIn('status', self::BLOCKING_STATUSES);
@@ -34,6 +39,6 @@ class Reservation extends Model
     public function scopeOverlapping(Builder $query, string $checkIn, string $checkOut): Builder
     {
         return $query->where('check_in', '<', $checkOut)
-                     ->where('check_out', '>', $checkIn);
+            ->where('check_out', '>', $checkIn);
     }
 }

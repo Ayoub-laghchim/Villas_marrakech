@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { apiGet, apiPost } from '../api'
+import { apiClientPost, apiGet, apiPost, getClientToken, getClientUser } from '../api'
 import { mad } from '../format'
 
 const today = new Date().toLocaleDateString('en-CA') // YYYY-MM-DD, local time
@@ -17,6 +17,13 @@ export default function BookingForm({ villa }) {
   const [result, setResult] = useState(null)
 
   useEffect(() => {
+    const client = getClientUser()
+    if (getClientToken() && client) {
+      setForm((current) => ({ ...current, guest_name: client.name || '', email: client.email || '' }))
+    }
+  }, [])
+
+  useEffect(() => {
     apiGet(`/villas/${villa.slug}/availability`).then(setBooked).catch(() => {})
   }, [villa.slug, result])
 
@@ -28,7 +35,8 @@ export default function BookingForm({ villa }) {
     setSubmitting(true)
     setErrors({})
     try {
-      const data = await apiPost(`/villas/${villa.slug}/reservations`, {
+      const sendRequest = getClientToken() ? apiClientPost : apiPost
+      const data = await sendRequest(`/villas/${villa.slug}/reservations`, {
         ...form,
         guests: Number(form.guests),
       })

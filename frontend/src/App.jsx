@@ -9,6 +9,8 @@ import AdminLayout from './pages/admin/AdminLayout'
 import Reservations from './pages/admin/Reservations'
 import Reports from './pages/admin/Reports'
 import Villas from './pages/admin/Villas'
+import Users from './pages/admin/Users'
+import { ClientAccount, ClientLogin } from './pages/ClientAccount'
 
 export default function App() {
   return (
@@ -27,6 +29,8 @@ export default function App() {
         <Route path="/resources" element={<Resources />} />
         <Route path="/reports" element={<PublicReports />} />
         <Route path="/about" element={<About />} />
+        <Route path="/account/login" element={<ClientLogin />} />
+        <Route path="/account" element={<ClientAccount />} />
         <Route
           path="*"
           element={<div className="container"><p>Page not found.</p></div>}
@@ -35,14 +39,12 @@ export default function App() {
 
       {/* Admin pages: no public navbar */}
       <Route path="/admin/login" element={<Login />} />
-      <Route
-        path="/admin"
-        element={<div className="container"><AdminLayout /></div>}
-      >
+      <Route path="/admin" element={<AdminLayout />}>
         <Route index element={<Navigate to="reservations" replace />} />
         <Route path="reservations" element={<Reservations />} />
         <Route path="reports" element={<Reports />} />
         <Route path="villas" element={<Villas />} />
+        <Route path="users" element={<Users />} />
       </Route>
     </Routes>
   )

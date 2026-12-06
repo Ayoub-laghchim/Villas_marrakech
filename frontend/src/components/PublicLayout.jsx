@@ -8,7 +8,7 @@ const links = [
   { to: "/resources", label: "Resources" },
   { to: "/reports", label: "Stay guide" },
   { to: "/about", label: "About us" },
-  { to: "/admin/login", label: "Login" }, // change if your login route differs
+  { to: "/account/login", label: "My account" },
 ];
 
 export default function PublicLayout() {
@@ -79,7 +79,8 @@ export default function PublicLayout() {
       </main>
 
       <footer className="footer">
-        © {new Date().getFullYear()} Villas Marrakech. All rights reserved.
+        <span>© {new Date().getFullYear()} Villas Marrakech. All rights reserved.</span>
+        <Link to="/admin/login" className="footer-staff-link">Owner sign in</Link>
       </footer>
     </div>
   );

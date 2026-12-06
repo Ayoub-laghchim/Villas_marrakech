@@ -17,7 +17,7 @@ export default function Login() {
     setError(null)
     try {
       const data = await apiPost('/login', { email, password })
-      setToken(data.token)
+      setToken(data.token, data.user)
       navigate('/admin/reservations')
     } catch (err) {
       setError(err.errors?.email?.[0] || err.message)
@@ -107,6 +107,7 @@ export default function Login() {
               {loading ? 'Signing in...' : 'Sign in'}
             </button>
           </form>
+          <p className="login-client-link">Here for a stay? <Link to="/account/login">Sign in to your guest account</Link></p>
         </div>
       </main>
     </div>

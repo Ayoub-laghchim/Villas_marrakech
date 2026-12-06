@@ -2,11 +2,11 @@ import { useEffect, useState } from 'react'
 import { apiGet, apiPatch } from '../../api'
 import { mad } from '../../format'
 
-const FILTERS = ['pending', 'confirmed', 'cancelled', 'all']
+const FILTERS = ['all', 'pending', 'confirmed', 'cancelled']
 const day = (d) => d.slice(0, 10)
 
 export default function Reservations() {
-  const [filter, setFilter] = useState('pending')
+  const [filter, setFilter] = useState('all')
   const [data, setData] = useState({ filter: null, items: [] })
   const [error, setError] = useState(null)
 
@@ -65,7 +65,7 @@ export default function Reservations() {
       <div className="filters">
         {FILTERS.map((f) => (
           <button key={f} className={filter === f ? '' : 'btn-light'} onClick={() => changeFilter(f)}>
-            {f}
+            {f.charAt(0).toUpperCase() + f.slice(1)}
           </button>
         ))}
       </div>
@@ -97,7 +97,7 @@ export default function Reservations() {
                   <td>{day(r.check_in)} → {day(r.check_out)}</td>
                   <td>{r.guests}</td>
                   <td>{mad(r.total_price)}</td>
-                  <td><span className={`badge ${r.status}`}>{r.status}</span></td>
+                  <td><span className={`badge ${r.status}`}>{r.status.charAt(0).toUpperCase() + r.status.slice(1)}</span></td>
                   <td>
                     {r.status === 'pending' && (
                       <button className="btn-sm" onClick={() => setStatus(r.id, 'confirmed')}>Confirm</button>

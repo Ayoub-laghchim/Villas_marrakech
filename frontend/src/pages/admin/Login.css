@@ -84,6 +84,9 @@
 .login-sub { margin: 0 0 26px; color: var(--l-muted); }
 
 .login-form { display: grid; gap: 18px; }
+.login-client-link { margin: 20px 0 0; color: var(--l-muted); text-align: center; font-size: .82rem; }
+.login-client-link a { color: var(--l-accent); font-weight: 650; }
+.login-client-link a:hover { color: var(--l-accent-dark); text-decoration: underline; }
 .login-field { display: grid; gap: 6px; font-size: .9rem; font-weight: 600; }
 .login-input {
   display: flex; align-items: center; gap: 10px;
